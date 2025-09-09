@@ -1,0 +1,24 @@
+﻿@model IEnumerable<ContractMonthlyClaimSystem.Models.Claim>
+
+<h2>Claims Queue</h2>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>ID</th>
+        <th>Description</th>
+        <th>Amount</th>
+        <th>Action</th>
+    </tr>
+    @foreach (var claim in Model)
+    {
+        <tr>
+            <td>@claim.Id</td>
+            <td>@claim.Description</td>
+            <td>@claim.Amount</td>
+            <td>
+                <a href="/Review/Approve/@claim.Id">Approve</a> |
+                <a href="/Review/Reject/@claim.Id">Reject</a>
+            </td>
+        </tr>
+    }
+</table>

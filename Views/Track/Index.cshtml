@@ -1,0 +1,33 @@
+﻿@model IEnumerable<ContractMonthlyClaimSystem.Models.Claim>
+
+@{
+    ViewData["Title"] = "Track Page";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 style="color:navy; text-align:center;">Track Your Claim</h2>
+
+<div class="card-container">
+    @if (Model != null && Model.Any())
+    {
+        foreach (var claim in Model)
+        {
+            <div class="card">
+                <h3>@claim.Title</h3>
+                <p><strong>Role:</strong> @claim.Role</p>
+                <p><strong>Description:</strong> @claim.Description</p>
+                <p><strong>Hours Worked:</strong> @claim.HoursWorked</p>
+                <p><strong>Hourly Rate:</strong> R @claim.HourlyRate</p>
+                <p><strong>Total Amount:</strong> R @claim.TotalAmount</p>
+                <p><strong>Status:</strong> @claim.Status</p>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="card">
+            <h3>No Claims Found</h3>
+            <p>You have not submitted any claims yet.</p>
+        </div>
+    }
+</div>

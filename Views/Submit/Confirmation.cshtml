@@ -1,0 +1,27 @@
+﻿@model ContractMonthlyClaimSystem.Models.Claim
+
+@{
+    ViewData["Title"] = "Claim Confirmation";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 style="text-align:center; color:navy;">Claim Submitted!</h2>
+
+<div style="max-width:500px; margin:auto; background:#f9f9f9; padding:20px; border:2px solid navy; border-radius:8px;">
+    <p><strong>Claim Number:</strong> @Model.Id</p>
+    <p><strong>Lecturer Name:</strong> @Model.LecturerName</p>
+    <p><strong>Module:</strong> @Model.Module</p>
+    <p><strong>Role:</strong> @Model.Role</p>
+    <p><strong>Description:</strong> @Model.Description</p>
+    <p><strong>Hours Worked:</strong> @Model.HoursWorked</p>
+    <p><strong>Hourly Rate:</strong> R @Model.HourlyRate</p>
+    <p><strong>Total Amount:</strong> R @Model.TotalAmount</p>
+    <p><strong>Status:</strong> @Model.Status</p>
+</div>
+
+<div style="text-align:center; margin-top:20px;">
+    <a asp-controller="Track" asp-action="Index"
+       style="background-color:navy; color:white; padding:10px 20px; border-radius:5px; text-decoration:none;">
+        Go to Track Page
+    </a>
+</div>

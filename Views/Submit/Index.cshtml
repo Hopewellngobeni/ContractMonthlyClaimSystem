@@ -1,0 +1,117 @@
+﻿@model ContractMonthlyClaimSystem.Models.Claim
+
+@{
+    ViewData["Title"] = "Submit Claim";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 style="text-align:center; color:navy; margin-bottom:20px;">Submit a Claim</h2>
+
+<div style="max-width:650px; margin:auto; background:#f9f9f9; padding:25px; border:2px solid navy; border-radius:10px;">
+    <form asp-action="Submit" method="post">
+        <!-- Title -->
+        <div style="margin-bottom:15px;">
+            <label>Title</label>
+            <input asp-for="Title" class="form-control" style="width:100%; padding:10px; margin-top:5px;" />
+        </div>
+
+        <!-- Description -->
+        <div style="margin-bottom:15px;">
+            <label>Description</label>
+            <textarea asp-for="Description" class="form-control" rows="3" style="width:100%; padding:10px; margin-top:5px;"></textarea>
+        </div>
+
+        <!-- Role Dropdown -->
+        <div style="margin-bottom:15px;">
+            <label>Role</label>
+            <select asp-for="Role" class="form-control" id="roleDropdown" style="width:100%; padding:10px; margin-top:5px;">
+                <option value="">-- Select Role --</option>
+                <option value="Lecturer">Lecturer</option>
+                <option value="Program Coordinator">Program Coordinator</option>
+                <option value="Manager">Manager</option>
+            </select>
+        </div>
+
+        <!-- Lecturer Section -->
+        <div id="lecturerDetails" style="display:none;">
+            <div style="margin-bottom:15px;">
+                <label>Lecturer Name</label>
+                <input asp-for="LecturerName" class="form-control" style="width:100%; padding:10px; margin-top:5px;" />
+            </div>
+            <div style="margin-bottom:15px;">
+                <label>Module</label>
+                <input asp-for="Module" class="form-control" style="width:100%; padding:10px; margin-top:5px;" />
+            </div>
+        </div>
+
+        <!-- Program Coordinator Section -->
+        <div id="coordinatorDetails" style="display:none;">
+            <div style="margin-bottom:15px;">
+                <label>Department</label>
+                <input asp-for="Department" class="form-control" style="width:100%; padding:10px; margin-top:5px;" />
+            </div>
+            <div style="margin-bottom:15px;">
+                <label>Program Name</label>
+                <input asp-for="ProgramName" class="form-control" style="width:100%; padding:10px; margin-top:5px;" />
+            </div>
+        </div>
+
+        <!-- Manager Section -->
+        <div id="managerDetails" style="display:none;">
+            <div style="margin-bottom:15px;">
+                <label>Division</label>
+                <input asp-for="Division" class="form-control" style="width:100%; padding:10px; margin-top:5px;" />
+            </div>
+            <div style="margin-bottom:15px;">
+                <label>Approval Level</label>
+                <input asp-for="ApprovalLevel" class="form-control" style="width:100%; padding:10px; margin-top:5px;" />
+            </div>
+        </div>
+
+        <!-- Common Claim Fields -->
+        <div style="margin-bottom:15px;">
+            <label>Hours Worked</label>
+            <input asp-for="HoursWorked" type="number" class="form-control" style="width:100%; padding:10px; margin-top:5px;" />
+        </div>
+
+        <div style="margin-bottom:15px;">
+            <label>Hourly Rate</label>
+            <input asp-for="HourlyRate" type="number" step="0.01" class="form-control" style="width:100%; padding:10px; margin-top:5px;" />
+        </div>
+
+        <div style="margin-bottom:15px;">
+            <label>Fixed Amount (optional)</label>
+            <input asp-for="Amount" type="number" step="0.01" class="form-control" style="width:100%; padding:10px; margin-top:5px;" />
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" style="background-color:navy; color:white; padding:12px 20px; border:none; border-radius:6px; width:100%; font-size:16px; cursor:pointer;">
+            Submit Claim
+        </button>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById("roleDropdown").addEventListener("change", function () {
+            var role = this.value;
+            var lecturerSection = document.getElementById("lecturerDetails");
+            var coordinatorSection = document.getElementById("coordinatorDetails");
+            var managerSection = document.getElementById("managerDetails");
+
+            // Hide all first
+            lecturerSection.style.display = "none";
+            coordinatorSection.style.display = "none";
+            managerSection.style.display = "none";
+
+            // Show relevant one
+            if (role === "Lecturer") {
+                lecturerSection.style.display = "block";
+            } else if (role === "Program Coordinator") {
+                coordinatorSection.style.display = "block";
+            } else if (role === "Manager") {
+                managerSection.style.display = "block";
+            }
+        });
+    </script>
+}
